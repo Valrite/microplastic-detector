@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Microplastic Detector</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header>
+    <div class="header-inner">
+      <span class="logo">🔬</span>
+      <div>
+        <h1>Microplastic Detector</h1>
+        <p class="subtitle">AI-powered particle detection in microscopic water samples</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== MAIN LAYOUT ===== -->
+  <div class="layout" id="layout">
+
+    <!-- ===== MAIN PANEL ===== -->
+    <main class="main-panel" id="mainPanel">
+
+      <!-- Upload card -->
+      <section class="card upload-card">
+        <h2>Upload Sample Image</h2>
+        <div class="upload-area" id="uploadArea">
+          <input type="file" id="fileInput" accept="image/*" hidden />
+          <div class="upload-placeholder" id="uploadPlaceholder">
+            <span class="upload-icon">📁</span>
+            <p>Click to select an image or drag &amp; drop</p>
+            <p class="hint">JPEG / PNG · any size</p>
+          </div>
+          <img id="previewImg" class="preview-img hidden" alt="Preview" />
+        </div>
+        <div class="upload-actions">
+          <button class="btn btn-secondary" id="chooseBtn">Choose File</button>
+          <button class="btn btn-primary" id="analyzeBtn" disabled>Analyze Image</button>
+        </div>
+        <p class="error-msg hidden" id="errorMsg"></p>
+      </section>
+
+      <!-- Loading indicator -->
+      <div class="loading hidden" id="loading">
+        <div class="spinner"></div>
+        <p>Analyzing image&hellip; please wait</p>
+      </div>
+
+      <!-- Results card (hidden until analysis completes) -->
+      <section class="card results-card hidden" id="resultsCard">
+        <div class="results-header">
+          <h2>Detection Results</h2>
+          <button class="btn btn-outline" id="stepsToggleBtn">
+            <span id="stepsToggleIcon">🔍</span><span id="stepsToggleText"> See How It Works</span>
+          </button>
+        </div>
+
+        <!-- Metrics -->
+        <div class="metrics" id="metrics">
+          <div class="metric-box">
+            <span class="metric-value" id="metricCount">0</span>
+            <span class="metric-label">Particles detected</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-value" id="metricFiber">0</span>
+            <span class="metric-label">Fibers</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-value" id="metricFragment">0</span>
+            <span class="metric-label">Fragments</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-value" id="metricSpherical">0</span>
+            <span class="metric-label">Spherical</span>
+          </div>
+        </div>
+
+        <!-- Main images -->
+        <div class="image-pair">
+          <div class="img-block">
+            <h3>Original Image</h3>
+            <img id="originalImg" alt="Original" />
+          </div>
+          <div class="img-block">
+            <h3>Detection Result</h3>
+            <img id="detectionImg" alt="Detection" />
+            <div class="legend">
+              <span class="legend-item fiber">Fiber</span>
+              <span class="legend-item spherical">Spherical</span>
+              <span class="legend-item fragment">Fragment</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main><!-- /main-panel -->
+
+    <!-- ===== STEPS SIDE PANEL ===== -->
+    <aside class="steps-panel" id="stepsPanel" aria-hidden="true">
+      <div class="steps-panel-header">
+        <h2>Processing Pipeline</h2>
+        <button class="close-btn" id="closePanelBtn" aria-label="Close panel">✕</button>
+      </div>
+      <div class="steps-list" id="stepsList">
+        <!-- Populated by JS -->
+      </div>
+    </aside>
+
+  </div><!-- /layout -->
+
+  <!-- ===== OVERLAY (closes panel on click) ===== -->
+  <div class="overlay hidden" id="overlay"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
