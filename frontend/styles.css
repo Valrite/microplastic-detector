@@ -1,0 +1,369 @@
+/* =====================================================================
+   styles.css — Microplastic Detector UI
+   ===================================================================== */
+
+/* -- Reset & base --------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:          #0f1117;
+  --surface:     #1a1d27;
+  --surface2:    #222636;
+  --border:      #2e334d;
+  --accent:      #4f9cf9;
+  --accent-dark: #3578d4;
+  --text:        #e2e8f0;
+  --text-muted:  #8892aa;
+  --success:     #22c55e;
+  --fiber:       #f97316;
+  --spherical:   #22c55e;
+  --fragment:    #60a5fa;
+  --error:       #f87171;
+  --panel-w:     380px;
+  --radius:      12px;
+  --transition:  0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html { font-size: 16px; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* -- Header --------------------------------------------------------- */
+header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 1rem 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.logo { font-size: 2rem; }
+h1 { font-size: 1.4rem; font-weight: 700; color: var(--text); }
+.subtitle { font-size: 0.85rem; color: var(--text-muted); }
+
+/* -- Layout --------------------------------------------------------- */
+.layout {
+  display: flex;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+  gap: 1.5rem;
+  position: relative;
+}
+
+/* -- Main panel ----------------------------------------------------- */
+.main-panel {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  transition: margin-right var(--transition);
+}
+.main-panel.shifted {
+  margin-right: calc(var(--panel-w) + 1rem);
+}
+
+/* -- Card ----------------------------------------------------------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+}
+.card h2 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+/* -- Upload area ---------------------------------------------------- */
+.upload-area {
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  min-height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.2s;
+  position: relative;
+}
+.upload-area:hover { border-color: var(--accent); }
+.upload-area.drag-over { border-color: var(--accent); background: rgba(79,156,249,.06); }
+
+.upload-placeholder {
+  text-align: center;
+  padding: 2rem;
+  pointer-events: none;
+}
+.upload-icon { font-size: 2.5rem; display: block; margin-bottom: .5rem; }
+.hint { font-size: 0.8rem; color: var(--text-muted); margin-top: .25rem; }
+
+.preview-img {
+  width: 100%;
+  max-height: 320px;
+  object-fit: contain;
+  border-radius: calc(var(--radius) - 2px);
+}
+
+.upload-actions {
+  margin-top: 1rem;
+  display: flex;
+  gap: .75rem;
+}
+
+/* -- Buttons -------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .55rem 1.25rem;
+  border-radius: 8px;
+  font-size: .9rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: background .2s, opacity .2s;
+}
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+.btn-primary:not(:disabled):hover { background: var(--accent-dark); }
+
+.btn-secondary {
+  background: var(--surface2);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.btn-secondary:hover { border-color: var(--accent); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  font-size: .85rem;
+  padding: .45rem 1rem;
+}
+.btn-outline:hover { background: rgba(79,156,249,.1); }
+
+.close-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: .3rem;
+  border-radius: 4px;
+  transition: color .2s;
+}
+.close-btn:hover { color: var(--text); }
+
+/* -- Error message -------------------------------------------------- */
+.error-msg {
+  color: var(--error);
+  font-size: .85rem;
+  margin-top: .75rem;
+}
+
+/* -- Loading spinner ------------------------------------------------ */
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 2rem;
+  color: var(--text-muted);
+}
+.spinner {
+  width: 44px;
+  height: 44px;
+  border: 4px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* -- Results -------------------------------------------------------- */
+.results-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.metrics {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+.metric-box {
+  flex: 1;
+  min-width: 100px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: .9rem 1rem;
+  text-align: center;
+}
+.metric-value {
+  display: block;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+}
+.metric-label {
+  display: block;
+  font-size: .75rem;
+  color: var(--text-muted);
+  margin-top: .3rem;
+}
+
+.image-pair {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.img-block {
+  flex: 1;
+  min-width: 220px;
+}
+.img-block h3 {
+  font-size: .9rem;
+  color: var(--text-muted);
+  margin-bottom: .5rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+.img-block img {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  display: block;
+}
+
+.legend {
+  display: flex;
+  gap: .6rem;
+  margin-top: .5rem;
+  flex-wrap: wrap;
+}
+.legend-item {
+  font-size: .75rem;
+  font-weight: 600;
+  padding: .2rem .6rem;
+  border-radius: 99px;
+  border: 2px solid;
+}
+.legend-item.fiber     { color: var(--fiber);     border-color: var(--fiber); }
+.legend-item.spherical { color: var(--spherical); border-color: var(--spherical); }
+.legend-item.fragment  { color: var(--fragment);  border-color: var(--fragment); }
+
+/* -- Steps side panel ----------------------------------------------- */
+.steps-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: var(--panel-w);
+  height: 100%;
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  overflow-y: auto;
+  z-index: 200;
+  transform: translateX(100%);
+  transition: transform var(--transition);
+  display: flex;
+  flex-direction: column;
+}
+.steps-panel.open {
+  transform: translateX(0);
+}
+
+.steps-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.2rem 1.2rem .8rem;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  z-index: 1;
+}
+.steps-panel-header h2 { font-size: 1rem; }
+
+.steps-list {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.step-item {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.step-label {
+  font-size: .8rem;
+  font-weight: 700;
+  color: var(--accent);
+  padding: .5rem .75rem .3rem;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+.step-desc {
+  font-size: .8rem;
+  color: var(--text-muted);
+  padding: 0 .75rem .5rem;
+}
+.step-item img {
+  width: 100%;
+  display: block;
+  border-top: 1px solid var(--border);
+}
+
+/* -- Overlay -------------------------------------------------------- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.45);
+  z-index: 150;
+  cursor: pointer;
+}
+
+/* -- Utility -------------------------------------------------------- */
+.hidden { display: none !important; }
+
+/* -- Responsive ----------------------------------------------------- */
+@media (max-width: 640px) {
+  .main-panel.shifted { margin-right: 0; }
+  .steps-panel { width: 100%; }
+  .image-pair { flex-direction: column; }
+  .metrics { flex-direction: row; }
+  .metric-box { min-width: 70px; }
+  .metric-value { font-size: 1.5rem; }
+}
